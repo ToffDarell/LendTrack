@@ -1,0 +1,51 @@
+@import './app.css';
+
+:root {
+    --pm-bg: var(--pm-shell);
+    --pm-bg-sidebar: var(--pm-sidebar);
+    --pm-bg-card: rgba(255,255,255,0.03);
+    --pm-bg-card-hover: rgba(255,255,255,0.06);
+    --pm-bg-modal: #0F1729;
+    --pm-border: rgba(255,255,255,0.08);
+    --pm-border-hover: rgba(255,255,255,0.15);
+    --pm-emerald: #10B981;
+    --pm-emerald-dark: #059669;
+    --pm-emerald-glow: rgba(16,185,129,0.15);
+    --pm-amber: #F59E0B;
+    --pm-amber-glow: rgba(245,158,11,0.12);
+    --pm-text: #F1F5F9;
+    --pm-text-secondary: #94A3B8;
+    --pm-text-muted: #64748B;
+    --pm-font-heading: 'Plus Jakarta Sans', sans-serif;
+    --pm-font-body: 'Inter', sans-serif;
+}
+
+.pm-orbs {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.pm-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.35;
+    animation: pm-orb-float 20s ease-in-out infinite;
+}
+
+.pm-orb--emerald { background: var(--pm-emerald-glow); }
+.pm-orb--amber   { background: var(--pm-amber-glow); }
+.pm-orb--indigo  { background: rgba(99,102,241,0.08); }
+
+@keyframes pm-orb-float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%      { transform: translate(30px, -40px) scale(1.05); }
+    66%      { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pm-orb { animation: none; }
+}
